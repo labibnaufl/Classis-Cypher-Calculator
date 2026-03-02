@@ -1,0 +1,55 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Inter", sans-serif;
+    background-color: #f6f5f3; /* Off-white */
+    color: #111111;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Grainy noise overlay across the entire body */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .bauhaus-shadow {
+    box-shadow: 6px 6px 0px #111;
+  }
+  .bauhaus-shadow-sm {
+    box-shadow: 3px 3px 0px #111;
+  }
+  .bauhaus-shadow-hover:hover {
+    box-shadow: 2px 2px 0px #111;
+    transform: translate(2px, 2px);
+  }
+}
+
+/* Custom Webkit Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f6f5f3;
+  border-left: 2px solid #111;
+}
+::-webkit-scrollbar-thumb {
+  background: #111;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5e3a;
+}
